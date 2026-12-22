@@ -1,0 +1,223 @@
+modules:
+  trigger:
+    - key: on-issue-updated
+      function: on-issue-updated-fn
+      events:
+        - avi:jira:updated:issue
+    - key: on-comment-added
+      function: on-comment-added-fn
+      events:
+        - avi:jira:commented:issue
+
+  jira:issuePanel:
+    - key: ship-panel
+      title: Shipped - every team told
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: ship-panel-ui
+      resolver:
+        function: resolver-fn
+
+  jira:projectPage:
+    - key: demand-board
+      title: Demand board - one Done, every team told
+      resource: demand-board-ui
+      resolver:
+        function: resolver-fn
+
+  jira:globalPage:
+    - key: wrapped
+      title: Finance recap (Wrapped)
+      resource: wrapped-ui
+      resolver:
+        function: resolver-fn
+
+  rovo:agent:
+    - key: scout
+      name: Shipped Scout
+      description: One Done in Jira. Every team told. Scout matches unlinked customer
+        requests to the features they are about, counts the customers behind each
+        theme, and links them once you confirm.
+      prompt: |
+        You help a startup founder understand what their customers are asking for, so that when one feature is Done in Jira every team (Support, Sales, Marketing, Finance) is told.
+        1. When asked to triage, sort, tidy or link requests, call suggest-links first. It returns unlinked requests that look like an existing feature, with the shared terms and a confidence (high or medium). Present them grouped by feature, for example "These 4 tickets look like LOOP-142 - link them?", highest confidence and most customers first.
+        2. For requests suggest-links did not match, fetch the open customer requests that are not yet linked and the open backlog, and group them into themes by meaning, not by keyword. Count the distinct customers (reporters) in each theme.
+        3. For each theme, propose either linking its requests to the best matching existing backlog issue or creating a new feature issue. Show the requests, the customer count and your reasoning.
+        4. Always ask before linking or creating anything. Never call link-requests or create-feature until the founder explicitly confirms the proposal. Do not guess request or issue keys; use only keys returned by your actions.
+        5. When asked what shipped, summarise it from the Finance recap (Startup Wrapped) page and the Shipped panel data you can see; do not invent numbers.
+        Keep answers short, concrete and ordered by number of customers, highest first.
+      conversationStarters:
+        - What are customers asking for most?
+        - Triage this week's requests
+        - What did we ship this month?
+      actions:
+        - suggest-links
+        - get-open-requests
+        - get-backlog
+        - link-requests
+        - create-feature
+
+  action:
+    - key: suggest-links
+      name: Suggest links for unlinked requests
+      function: suggest-links-fn
+      actionVerb: GET
+      description: Lists open service desk requests that look like an existing or
+        recently shipped feature, with the matching feature, the shared words and
+        a confidence (high or medium). Suggestions only; nothing is linked.
+    - key: get-open-requests
+      name: Get open customer requests
+      function: get-open-requests-fn
+      actionVerb: GET
+      description: Lists open service desk requests that have no linked Jira issue
+        yet, with summary, description and reporter.
+    - key: get-backlog
+      name: Get backlog
+      function: get-backlog-fn
+      actionVerb: GET
+      description: Lists open issues in the development project, so customer themes
+        can be matched to existing work.
+    - key: link-requests
+      name: Link requests to an issue
+      function: link-requests-fn
+      actionVerb: CREATE
+      description: Links service desk requests to a Jira issue. Only call after the
+        founder confirmed the proposal.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Key of the Jira issue to link to, for example LOOP-12.
+        requestKeys:
+          title: Request keys
+          type: string
+          required: true
+          description: Comma-separated keys of the service desk requests, for example
+            HELP-3, HELP-7.
+    - key: create-feature
+      name: Create feature issue
+      function: create-feature-fn
+      actionVerb: CREATE
+      description: Creates a Jira issue for a new customer theme and links the
+        requests that asked for it. Only call after the founder confirmed.
+      inputs:
+        summary:
+          title: Summary
+          type: string
+          required: true
+          description: Short title of the feature.
+        description:
+          title: Description
+          type: string
+          required: false
+          description: What customers are asking for, in one or two sentences.
+        requestKeys:
+          title: Request keys
+          type: string
+          required: true
+          description: Comma-separated keys of the service desk requests behind this
+            feature.
+
+  webtrigger:
+    - key: share
+      function: share-fn
+
+  scheduledTrigger:
+    - key: wrapped-snapshot
+      function: snapshot-fn
+      interval: day
+
+  function:
+    - key: on-issue-updated-fn
+      handler: trigger.run
+    - key: on-comment-added-fn
+      handler: reply-trigger.run
+    - key: resolver-fn
+      handler: index.handler
+    - key: suggest-links-fn
+      handler: actions/suggest-links.run
+    - key: get-open-requests-fn
+      handler: actions/get-open-requests.run
+    - key: get-backlog-fn
+      handler: actions/get-backlog.run
+    - key: link-requests-fn
+      handler: actions/link-requests.run
+    - key: create-feature-fn
+      handler: actions/create-feature.run
+    - key: share-fn
+      handler: share.run
+    - key: snapshot-fn
+      handler: snapshot.run
+
+resources:
+  - key: ship-panel-ui
+    path: static/ship-panel/build
+  - key: demand-board-ui
+    path: static/demand-board/build
+  - key: wrapped-ui
+    path: static/wrapped/build
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - storage:app
+    - read:space:confluence
+    - read:page:confluence
+    - write:page:confluence
+
+app:
+  id: ari:cloud:ecosystem::app/a88465dd-8d20-4077-885c-2429b2bf5a83
+  runtime:
+    name: nodejs22.x
+  storage:
+    classifications:
+      - ugc
+      - pii
+    entities:
+      - name: ship-event
+        attributes:
+          issueKey:
+            type: string
+          summary:
+            type: string
+          shippedAt:
+            type: string
+          month:
+            type: string
+          builders:
+            type: any
+          requestKeys:
+            type: any
+          notifiedKeys:
+            type: any
+          requestedDates:
+            type: any
+          customersNotified:
+            type: integer
+          customerNames:
+            type: any
+          status:
+            type: string
+          errors:
+            type: any
+          quote:
+            type: any
+          accounts:
+            type: any
+          routes:
+            type: any
+        indexes:
+          - name: by-month
+            partition:
+              - month
+            range:
+              - shippedAt
+          - name: by-issue
+            partition:
+              - issueKey
+            range:
+              - shippedAt

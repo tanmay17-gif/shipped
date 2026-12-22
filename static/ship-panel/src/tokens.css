@@ -1,0 +1,24 @@
+/* Shipped: shared tokens (identical in all three apps) */
+:root {
+  --paper: #EFE6D2;
+  --paper-2: #E4D7BC;
+  --ink: #17140F;
+  --ink-soft: #4A4237;   /* 7.96:1 on kraft #EFE6D2, 6.94:1 on paper-2, 5.01:1 on board kraft #CDB689 */
+  --signal: #FF4F1A;
+  --stamp: #B3231A;      /* 5.33:1 on kraft, 4.65:1 on paper-2 */
+  --customs: #1E6B4A;    /* 5.19:1 on kraft */
+  --route: #1F4FD1;
+  --focus-dark: #9DB4FF; /* the focus ring on ink surfaces */
+  --rule: rgb(23 20 15 / 0.2);
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* type scale: 11 caps labels only; 12 dense data; 13 body; 14 body large and controls */
+  --fs-label: 11px; --fs-data: 12px; --fs-body: 13px; --fs-body-lg: 14px;
+  /* 4px spacing grid */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-6: 24px; --sp-8: 32px;
+  --btn-h: 40px; --link-h: 32px;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .09 0 0 0 0 .08 0 0 0 0 .06 0 0 0 .22 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --rough: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.3'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>");
+  color-scheme: light;
+}

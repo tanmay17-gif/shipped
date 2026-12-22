@@ -1,0 +1,18 @@
+{
+  "name": "shipped",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shipped: close the loop between customer requests and shipped features on Jira and JSM.",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test test/"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/resolver": "^2.0.2"
+  }
+}
