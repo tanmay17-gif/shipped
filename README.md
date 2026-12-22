@@ -1,95 +1,189 @@
+<div align="center">
+
+<img src="docs/screenshots/hero.jpg" alt="Shipped – You asked. We built it." width="100%" />
+
 # Shipped
 
 **One Done in Jira. Every team told.**
 
-Shipped closes the loop between what customers ask for and what you ship. A customer files a request in Jira Service Management, Scout (a Rovo agent) matches it to the feature it is about, and when a developer moves that issue to Done every linked customer gets a public "you asked, we built it" comment, Sales gets the account list, Marketing gets a release-notes section, and Finance gets the monthly recap (**Startup Wrapped**, the recap for finance and investors, shareable through a private link).
+An Atlassian Forge app that tells every customer who asked for a feature, the moment it ships, and tells Sales, Marketing and Finance too.
 
-Built for Atlassian Codegeist 2026 on Forge (Node.js 22).
+[**Install on your Atlassian site**](https://developer.atlassian.com/console/install/a88465dd-8d20-4077-885c-2429b2bf5a83?signature=AYABePn3Ih3dCR5HHCe5oIjOhXkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJzke4ebCMwiaqY2dnT3boAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJFzOQpJ9qS116Ks2QIBEIA738xx7KirbMtVflt0ujrTJVOFUINEL%2BXolatc8GupxH4S%2FNO15w%2BJrta8U3BkHat1JrGVNWEaNveMCu8AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEWwuqi6vQRtCuQqAqqtOZzAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMjOZ4rxJfPfV7U0owAgEQgDsrzl8WHLn3cGHAMtW0wPQqnIypOAbjtwDL1glWvQH4VrUXTQ%2BjI%2FaxCZtLM462%2BdEbMgwsdlG1pv4TNAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASqMCXEG7Pg%2FDfThEb0IM04AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwxl9xp23yMX5XzQ4cCARCAO4dQ3qREKF7TVTTZmmNVoBjON35Ds1J5KrLECNVJolV30TPt4pZI0Y7IEbCgV7QWvYfm%2BU%2FblFOsEslCAgAAAAAMAAAQAAAAAAAAAAAAAAAAAGK6eBNMIGfiRGkFGGb%2BSIX%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKuNdr9zIXCu1Le%2FMwtr8Ndbawg8m4huMtVaQOqlKiFHlzxSwHeiJcRBJ%2FrK7QnQMrqSDOG1uX8tXg%2FFrLH2RphCEo%3D&product=jira&product=confluence)
 
-## What is in the app
+![Built on Forge](https://img.shields.io/badge/Built%20on-Atlassian%20Forge-0052CC)
+![Jira](https://img.shields.io/badge/Jira-issue%20panel%20%C2%B7%20project%20page%20%C2%B7%20global%20page-0052CC)
+![Rovo](https://img.shields.io/badge/Rovo-agent%20%2B%205%20actions-6554C0)
+![Node 22](https://img.shields.io/badge/Node.js-22-339933)
+![Tests](https://img.shields.io/badge/tests-191%20passing-1E6B4A)
+![Codegeist 2026](https://img.shields.io/badge/Codegeist%202026-Apps%20for%20Business%20Teams-FF4F1A)
 
-| Module | Key | What it does |
+</div>
+
+---
+
+## The problem
+
+A customer writes in: *"Can I export my tasks to CSV?"* Support logs it, product schedules it, and months later an engineer moves the Jira issue to **Done**… and the customer who asked never hears about it.
+
+- The customer who waited 40 days churns before they learn the feature exists.
+- Sales doesn't know which accounts were blocked on it.
+- Marketing writes release notes from memory.
+- Finance can't show investors what the team delivered for customers.
+
+All of that context already lives in Atlassian. Nothing connects the moment work is **done** to the people who were **waiting** for it.
+
+## What Shipped does
+
+When a Jira issue ships, Shipped finds every customer who asked for it through linked **Jira Service Management** requests. It writes each one a personal *"you asked, we built it"* reply that quotes their own words and how long they waited, and posts it as a public comment on their request, so **JSM emails it to them**. There's no new email system and no new customer list.
+
+The same Done fans out to every business team:
+
+| Route | What the team gets |
+|---|---|
+| 🟥 **Support** | Every customer who asked is told, personally, in their existing ticket |
+| 🟦 **Sales** | The accounts that were blocked on the feature, plus a ready-to-paste note |
+| 🟨 **Marketing** | A section in the month's **Confluence** release-notes page |
+| 🟩 **Finance** | The ship counts toward **Startup Wrapped**, a monthly recap for the team and investors |
+
+> **Tested for real:** on a live Jira Cloud site, a customer's JSM request was linked to a Jira issue and shipped from the panel. The personal reply arrived in the customer's actual email inbox.
+
+## Screenshots
+
+| Demand board (project page) | Scout routes unlinked requests (Rovo) |
+|---|---|
+| ![Demand board](docs/screenshots/demand-board.jpg) | ![Scout](docs/screenshots/scout.jpg) |
+| **Ship it panel (every issue)** | **Every team told** |
+| ![Ship it panel](docs/screenshots/ship-panel.jpg) | ![Routes](docs/screenshots/every-team-told.jpg) |
+| **Startup Wrapped (global page)** | |
+| ![Startup Wrapped](docs/screenshots/startup-wrapped.jpg) | |
+
+*Screenshots use the built-in sample startup, "Loopwise".*
+
+## How it works
+
+```mermaid
+flowchart LR
+  C[Customer asks<br/>in JSM] --> S[Scout links the request<br/>to a Jira feature]
+  S --> D[Engineer moves<br/>the issue to Done]
+  D --> P[Ship it panel<br/>review · hold back · press and hold]
+  P --> SUP[Support<br/>personal reply, emailed by JSM]
+  P --> SAL[Sales<br/>accounts unblocked + note]
+  P --> MKT[Marketing<br/>Confluence release notes]
+  P --> FIN[Finance<br/>Startup Wrapped recap]
+  SUP --> R[Customer replies<br/>flow back into Jira]
+```
+
+## Features
+
+**Ship it panel** (`jira:issuePanel`)
+- Shows everyone who asked, how long each has waited, and a preview of their personal message
+- Hold any customer back; customers labelled `shipped-optout` are never messaged
+- A deliberate **press and hold** ships it; delivery is stamped per customer (Delivered, Held, Opted out, Returned), with retry for anything that bounced
+- Customer replies to the message appear right in the panel
+
+**Demand board** (`jira:projectPage`)
+- A "departures board" of the backlog, ranked by real customer demand: customers, accounts, days waited, status
+- An inbox of unlinked requests with one-click link suggestions, or link all high-confidence matches at once
+
+**Shipped Scout** (`rovo:agent` + 5 actions)
+- `suggest-links`, `get-open-requests`, `get-backlog`, `link-requests` and `create-feature`
+- Matches stray support requests to the right feature and explains why, showing the shared terms; always asks before linking
+
+**Startup Wrapped** (`jira:globalPage`)
+- A monthly slide-style recap: features shipped, customers reached, average days from ask to shipped, accounts unblocked, the people who built it
+- A private, token-protected share link for investors, served by a Forge web trigger
+
+## Design decisions
+
+- **Deterministic matching, no LLM bill.** Scout's suggestions come from a TF-IDF matcher (`src/lib/match.js`) with stopwords, light stemming and a synonym map (csv, spreadsheet and excel all mean *export*). A score of 0.18 or more is suggested and 0.35 or more is high confidence. It's fast, explainable, free and never invents a link. Dismissed pairs never come back.
+- **Safe by default.** Automatic sending on Done is **off** (`autoSend`); a human presses and holds. A request is never notified twice: every ship records `notifiedKeys`, each send takes a per-request claim, and a re-ship only reaches requests that were held back or failed.
+- **Robust Done detection.** Done is detected by status *category*, so renamed workflows still work. Done → reopen → Done never messages customers twice.
+- **Demo first.** Until the project keys are configured, every screen shows the sample startup "Loopwise" with a *Sample data* ribbon, so a new admin sees the value before connecting anything.
+- **Smart messages.** The default template picks its lines from the facts: a repeat ask, other customers who asked, a long wait. Custom templates can use `{customerWords}`, `{askLine}`, `{crowdLine}`, `{patienceLine}`, `{daysWaited}`, `{requestCount}` and `{othersCount}`.
+- **A design with a point of view.** The UI follows a "shipping manifest" art direction, with kraft paper, ink, postal stamps and departure boards, built to WCAG AA contrast with visible focus states. See [`static/DESIGN.md`](static/DESIGN.md).
+
+## Architecture
+
+| Forge module | Key | Purpose |
 |---|---|---|
-| Trigger `avi:jira:updated:issue` | `on-issue-updated` | Detects a status change into the **Done status category** and runs the broadcast |
-| Trigger `avi:jira:commented:issue` | `on-comment-added` | Keeps a customer's public reply to a shipped feature (KVS `reactions:<YYYY-MM>`), quoted first in Wrapped |
-| Issue panel | `ship-panel` | "N customers asked for this", message preview, hold back or opt-out per customer, press-and-hold **Ship it**, delivery stamps and retry |
-| Project page | `demand-board` | Features ranked by linked customers, plus an inbox of unlinked requests with one-click link suggestions |
-| Global page | `wrapped` | Finance recap: Startup Wrapped, five animated slides |
-| Rovo agent + 5 actions | `scout` | `suggest-links` first ("these 4 tickets look like LOOP-142, link them?"), then themes, links and new features. Always asks before linking |
-| Web trigger | `share` | Public read-only Wrapped page, protected by a secret token (404 otherwise) |
-| Scheduled trigger (daily) | `wrapped-snapshot` | Rebuilds the current month's Wrapped data |
+| Trigger `avi:jira:updated:issue` | `on-issue-updated` | Detects the move into the Done category |
+| Trigger `avi:jira:commented:issue` | `on-comment-added` | Captures customer replies to a shipped feature |
+| Issue panel | `ship-panel` | Review, hold back and ship; delivery stamps and routes |
+| Project page | `demand-board` | Demand ranking and unlinked-request inbox |
+| Global page | `wrapped` | Startup Wrapped monthly recap |
+| Rovo agent | `scout` | Link suggestions and backlog actions |
+| Web trigger | `share` | Read-only investor page behind a secret token |
+| Scheduled trigger | `wrapped-snapshot` | Rebuilds the current month's recap daily |
 
-Customer requests and dev issues are tied together with standard Jira issue links, so the data stays visible without the app. Storage is Forge KVS: settings, the share token, an idempotency lock per issue (`shipped:<issueKey>`) and the custom entity `ship-event` (the ledger, indexed by month and issue key).
-
-Behaviour worth knowing:
-
-- **Demo first**: until both project keys are saved the app is not configured, and every data resolver answers with the sample startup "Loopwise" flagged `setupNeeded: true` (the UI shows a "SAMPLE DATA" ribbon, no blocking setup screen). `shipNow` is simulated then.
-- **Demo mode** (`demoMode` setting): every resolver answers from a fake startup, "Loopwise" (`src/lib/demo-data.js`), ship is simulated and nothing is written; responses carry `demo: true`. The investor share page always uses real stored snapshots.
-- The default message quotes the customer's own words via `{customerWords}` (request summary, or the description's first sentence; about 120 characters). Resolver shapes are specified in `CONTRACT.md`.
-
-- **Scout matchmaking** (`src/lib/match.js`): deterministic and free, no LLM. Summary plus the first 500 characters of the description, stopwords and support filler removed, light stemming and a small synonym map (csv, spreadsheet and excel all mean export), TF-IDF cosine against open features and features shipped in the last 30 days. Score 0.18 or more is suggested (0.35 or more is `high`). Dismissed pairs are stored in KVS (`dismissed:<requestKey>`) and never come back. Linking uses ordinary "Relates" issue links.
-- **Recipient control**: label a request `shipped-optout` and it is never messaged. On the issue panel you can hold requests back (`shipNow { exclude }`). A request is never notified twice: the ship event records `notifiedKeys`, each send takes a per-request claim, and a forced re-ship only reaches requests that were not notified yet. The automatic Done trigger only sends when the `autoSend` setting is on (default off); otherwise the panel shows "Ready to ship".
-- **Smarter messages**: the default template picks its lines from facts (a repeat ask, other customers who asked, a long wait). Variables `{askLine}`, `{crowdLine}`, `{patienceLine}`, `{daysWaited}`, `{requestCount}` and `{othersCount}` are available to custom templates; older templates keep working.
-- Done detection uses the status category, so renamed workflows work.
-- A ship is idempotent per issue and per request. Done, reopen, Done does not message customers twice. "Ship it" with `force` only reaches requests that were held back or failed earlier.
-- Failures are recorded per request in the ship event (`status` is `sent`, `partial` or `failed`). If nobody could be notified the lock is released so a retry works.
-- The share page is static HTML with inline CSS animations rendered from a stored snapshot (no Jira calls at view time). Rotating the token invalidates old links.
-- The entity is named `ship-event` because Forge entity names must be lowercase.
-
-## Layout
+**Storage** is Forge storage: settings, the share token, a per-issue idempotency lock, dismissed suggestions, and the custom entity `ship-event` (the delivery ledger, indexed by month and by issue). Customer requests and features are tied together with ordinary Jira issue links ("Relates"), so the data stays visible without the app. Resolver shapes are specified in [`CONTRACT.md`](CONTRACT.md).
 
 ```
-manifest.yml   src/index.js (resolvers)   src/trigger.js   src/reply-trigger.js   src/service.js   src/broadcast.js
-src/actions/   src/share.js   src/snapshot.js   src/lib/{jira,jsm,ledger,message,wrapped,demand,...}.js
-static/        Custom UI (ship-panel, demand-board, wrapped), built separately
-test/          node:test unit tests, no network
+manifest.yml           Forge modules, scopes, storage
+src/index.js           Custom UI resolvers
+src/trigger.js         Done detection
+src/reply-trigger.js   Customer replies
+src/broadcast.js       Sending, claims and delivery results
+src/actions/           Rovo agent actions
+src/share.js           Investor share page (web trigger)
+src/lib/               jira, jsm, confluence, ledger, match, message, routes, wrapped, …
+static/                Custom UI apps: ship-panel, demand-board, wrapped (React + Vite)
+scripts/               Demo data seeder
+test/                  node:test unit tests (no network)
 ```
 
-## Setup
+## Getting started
 
-Prerequisites: Node 22+, the Forge CLI (`npm i -g @forge/cli`), `forge login`, and a Jira site with a Jira Software project (default key `LOOP`) and a JSM project (default key `HELP`). Project keys are set in the app's settings (they start empty, which is why a fresh install shows sample data).
+**Prerequisites:** Node.js 22+, the [Forge CLI](https://developer.atlassian.com/platform/forge/getting-started/) (`npm i -g @forge/cli`, then `forge login`), and an Atlassian Cloud site with a Jira Software project and a Jira Service Management project.
 
 ```bash
+git clone https://github.com/tanmay17-gif/shipped.git
+cd shipped
 npm install
-# build each Custom UI so static/*/build contains index.html (see static/*/package.json)
-forge register          # writes your real app id into manifest.yml (replaces REPLACE_ME)
+
+# Build the three Custom UI apps
+for app in ship-panel demand-board wrapped; do
+  (cd static/$app && npm install && npm run build)
+done
+
+forge register   # use your own app id
 forge deploy
-forge install           # choose Jira, then your site
+forge install    # choose Jira (and Confluence for the Marketing route), then your site
 ```
 
-After changing scopes or permissions run `forge install --upgrade`. Run `forge tunnel` for live development and `forge logs` to watch the trigger.
+Then open any Jira issue, find the **Shipped** panel, and set your Jira and JSM project keys in its settings. Until you do, it runs on sample data.
 
-Run the tests with `npm test` (no network, no Forge runtime).
+- After changing scopes, run `forge install --upgrade`.
+- For live development use `forge tunnel`, and `forge logs` to watch the triggers.
+- The Marketing route needs a Confluence space chosen in settings.
 
-### Optional: LLM personalisation
+### Sample data
 
-The Forge `llm` module is deliberately not declared, so the app has no LLM billing and the template message always works. The `useLlm` setting is stored (default `false`) so the flag is in place if you add:
+`scripts/seed.mjs` creates the fictional startup "Loopwise" on your site: 25 customers, 40 requests across 6 themes, 6 features, the links between them, and 3 features already shipped. See [`scripts/README.md`](scripts/README.md).
 
-```yaml
-modules:
-  llm:
-    - key: shipped-llm
-      model:
-        - claude
+## Tests
+
+```bash
+npm test
 ```
 
-## Delivery routes
+191 unit tests run with Node's built-in test runner, with no network or Forge runtime needed. They cover message generation, matching, routing, opt-outs, idempotency, Wrapped metrics and share-token security.
 
-One Done in Jira fans out to every business team (every team told): Support (the customer comments), Sales (accounts = JSM Organizations, plus a paste-ready note), Marketing (a section appended to the month's Confluence page `Release notes · <Month YYYY>` in the space set under `confluenceSpaceKey`) and Finance (the month it counts toward in the Startup Wrapped recap). Routes are stored on the ship event. The Marketing route needs the Confluence scopes `read:space:confluence`, `read:page:confluence` and `write:page:confluence`; run `forge install --upgrade` after deploying. See `CONTRACT.md` for the exact shapes.
+## Privacy
 
-## Two checks to do on day one
+Shipped runs entirely on Atlassian's platform. It reads Jira issues, JSM requests (including the requesting customer's name, email and request text) and Confluence pages only on sites where it's installed. It stores customer display names, Atlassian account IDs, issue keys and delivery results in Forge storage to prevent duplicate messages and build the monthly recap. Nothing is sent to servers outside Atlassian.
 
-These behaviours are not verified from documentation, so confirm them on a real site before relying on them.
+## Roadmap
 
-1. **Public JSM comment emails the customer.** Post one public comment on a test request:
+- Atlassian Marketplace listing
+- Slack and Microsoft Teams posts for the Sales and Marketing routes
+- Weight demand by account value, so the board shows which features unblock the most revenue
+- Teamwork Graph signals beyond JSM (sales calls, community posts)
+- Customer-facing "you asked, we built" pages per account
 
-   ```
-   POST /rest/servicedeskapi/request/HELP-1/comment
-   {"body": "test", "public": true}
-   ```
+---
 
-   Confirm the customer receives an email. If it does not, fall back to a JSM customer notification rule.
+<div align="center">
 
-2. **Issue links are readable.** Link a request to a dev issue (relates to), then call `GET /rest/api/3/issue/LOOP-1?fields=issuelinks` and confirm the request appears under `fields.issuelinks`. If it does not, store the links in the ledger instead.
+Built by [Tanmay Chaudhary](https://github.com/tanmay17-gif) for **Atlassian Codegeist 2026 · Apps for Business Teams**
 
-Also worth a quick look: a trigger can lag up to about 3 minutes, which is why the panel has the instant **Ship it** button for live demos.
+</div>
